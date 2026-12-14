@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Add Product</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="sku"
+           class="form-control mb-3"
+           placeholder="Product SKU" required>
+
+    <input type="text" name="name"
+           class="form-control mb-3"
+           placeholder="Product Name" required>
+
+    <select name="category" class="form-select mb-3" required>
+        <option value="">Select Category</option>
+
+        {% for category in categories %}
+            <option value="{{ category.id }}">
+                {{ category.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <input type="number" step="0.01" min="0.01"
+           name="unit_price"
+           class="form-control mb-3"
+           placeholder="Unit Price" required>
+
+    <input type="number" min="0"
+           name="reorder_level"
+           class="form-control mb-3"
+           value="5" required>
+
+    <button type="submit" class="btn btn-primary">
+        Save Product
+    </button>
+
+</form>
+
+{% endblock %}

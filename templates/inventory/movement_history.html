@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Record Stock Movement</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <select name="product" class="form-select mb-3" required>
+        <option value="">Select Product</option>
+
+        {% for product in products %}
+            <option value="{{ product.id }}">
+                {{ product.name }} (Stock: {{ product.current_stock }})
+            </option>
+        {% endfor %}
+    </select>
+
+    <select name="movement_type" class="form-select mb-3" required>
+        <option value="">Select Movement</option>
+        <option value="IN">Stock IN</option>
+        <option value="OUT">Stock OUT</option>
+    </select>
+
+    <input type="number" name="quantity"
+           min="1" class="form-control mb-3"
+           placeholder="Quantity" required>
+
+    <input type="text" name="reference_note"
+           maxlength="200"
+           class="form-control mb-3"
+           placeholder="Reference Note">
+
+    <button type="submit" class="btn btn-success">
+        Submit Movement
+    </button>
+
+</form>
+
+{% endblock %}
